@@ -1,6 +1,8 @@
 import { LocaleKey } from './zhCN';
 
 const zhTW: Record<LocaleKey, string> = {
+  'settings.showShortTitlePath': '短標題顯示路徑提示',
+  'settings.showShortTitlePath.description': '原始標題不超過 32 個字元時，在標題旁顯示精簡路徑。',
   'settings.block.common': '一般',
   'settings.block.sendTabs': '儲存分頁',
   'settings.block.openTabs': '開啟已儲存分頁',

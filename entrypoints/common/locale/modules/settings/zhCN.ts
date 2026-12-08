@@ -1,4 +1,6 @@
 const zhCN = {
+  'settings.showShortTitlePath': '短标题显示路径提示',
+  'settings.showShortTitlePath.description': '原始标题不超过 32 个字符时，在标题旁显示精简路径。',
   'settings.block.common': '通用',
   'settings.block.sendTabs': '保存标签页',
   'settings.block.openTabs': '打开已保存标签页',

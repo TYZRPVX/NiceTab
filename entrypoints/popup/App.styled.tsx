@@ -115,6 +115,12 @@ export const StyledContainer = styled.div<{ theme: StyledThemeProps }>`
     padding: 8px;
     min-height: 0;
     overflow-y: auto;
+    overflow-x: hidden;
+    // Keep symmetric insets and the toolbar/close axis without a scrollbar gutter.
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
   .opened-tabs-empty {
     flex: 1;
@@ -149,6 +155,7 @@ export const StyledGroupWrapper = styled.div<{ $color?: string }>`
     display: flex;
     align-items: center;
     padding: 6px 8px;
+    border: 1px solid transparent;
     min-height: 36px;
     box-sizing: border-box;
     gap: 8px;
@@ -158,12 +165,15 @@ export const StyledGroupWrapper = styled.div<{ $color?: string }>`
     }
     .group-name {
       flex: 1;
+      min-width: 0;
       overflow: hidden;
       font-size: 14px;
       color: ${props => props.theme.colorText || '#000'};
       ${StyledEllipsis}
     }
     .group-actions {
+      width: 18px;
+      justify-content: center;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -195,7 +205,10 @@ export const StyledGroupWrapper = styled.div<{ $color?: string }>`
 
 export const StyledTabItem = styled.div`
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) 18px;
+  width: 100%;
+  min-width: 0;
   align-items: center;
   box-sizing: border-box;
   min-height: 36px;
@@ -221,8 +234,10 @@ export const StyledTabItem = styled.div`
     ${StyledEllipsis}
   }
   .tab-close {
-    display: flex;
-    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 24px;
   }
   &.discarded .tab-item-title {
     color: var(--nt-text-secondary);

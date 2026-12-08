@@ -97,6 +97,7 @@ const {
 // 设置工具类
 export default class SettingsUtils {
   initialSettings = {
+    showShortTitlePath: true,
     [LANGUAGE]: defaultLanguage,
     [THEME_TYPE]: defaultThemeType,
     [OPEN_ADMIN_TAB_AFTER_BROWSER_LAUNCH]: true, // 启动浏览器时是否自动打开管理后台
@@ -171,6 +172,7 @@ export default class SettingsUtils {
     return {
       ...this.initialSettings,
       ...settings,
+      showShortTitlePath: settings.showShortTitlePath !== false,
       language: normalizeLanguage(settings.language ?? navigator.language),
     };
   }

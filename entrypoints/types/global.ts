@@ -30,6 +30,7 @@ export type EventsEmitterProps = {
 // 全局 Context
 export interface GlobalContextProps {
   pageTitleConfig: PageTitleConfigItem[];
+  showShortTitlePath: boolean;
   version: string;
   colorPrimary: string;
   themeTypeConfig: ThemeTypeConfig;
@@ -197,6 +198,7 @@ export type SettingsProps = {
   tabSortDomainOrderMode?: TabSortDomainOrderMode; // 域名分组顺序方式
   tabSortCustomDomainList?: string; // 自定义域名优先级列表（每行一个域名，顺序即优先级）
   /* 页面标题配置 */
+  showShortTitlePath?: boolean;
   pageTitleConfig?: PageTitleConfigItem[]; // 页面标题配置
   /* 全局搜索配置 */
   globalSearchDeleteAfterOpen?: boolean; // 全局搜索打开标签页后是否从列表中删除

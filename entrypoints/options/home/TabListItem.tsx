@@ -1,3 +1,4 @@
+import TabTitleContent from '~/entrypoints/common/components/TabTitleContent';
 import * as UIIcons from '~/entrypoints/common/components/icon/Icons';
 import React, { useCallback, useState, memo, useRef } from 'react';
 import {
@@ -317,7 +318,7 @@ export default memo(function TabListItem({
             draggable={false}
             onClick={onTabOpen}
           >
-            {displayTitle}
+            <TabTitleContent tab={tab} displayTitle={displayTitle} />
           </a>
         </StyledTabTitle>
       </StyledTabItemWrapper>

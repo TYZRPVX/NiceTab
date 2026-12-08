@@ -25,6 +25,7 @@ export const eventEmitter = mitt<EventsEmitterProps>();
 // global context
 export const GlobalContext = createContext<GlobalContextProps>({
   pageTitleConfig: [],
+  showShortTitlePath: true,
   version: '888.888.888',
   colorPrimary: PRIMARY_COLOR,
   themeTypeConfig: THEME_TYPE_CONFIG[defaultThemeType],

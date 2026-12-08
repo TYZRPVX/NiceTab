@@ -48,6 +48,7 @@ const SettingsUtils = load('entrypoints/common/storage/settingsUtils.ts', {
 }).default;
 const settingsUtils = new SettingsUtils();
 assert.equal((await settingsUtils.getSettings()).language, 'en-US');
+assert.equal(settingsUtils.settings.showShortTitlePath, true);
 assert.equal(writes, 0, 'first read must not persist defaults');
 data.set('local:settings', { language: 'en-SG', customField: 'preserved', themeType: 'auto' });
 assert.equal((await settingsUtils.getSettings()).language, 'en-US');
@@ -151,4 +152,23 @@ await assert.rejects(themeUtils.setThemeData({ colorPrimary: '#123456' }), /stor
 assert.equal(themeUtils.themeData, oldTheme);
 storage.setItem = originalSetItem;
 
+// Shared setting: legacy defaults are read-only; user/import changes reach both UIs once.
+const hintPages = ['optionsPage', 'popupPage'].map(mountRoot);
+await settle();
+const baselineWrites = writes;
+for (const page of hintPages) page.applied.length = 0;
+await hintPages[0].actions.setSettings({ showShortTitlePath: false });
+await settle();
+assert.equal(writes, baselineWrites + 1);
+assert.equal(data.get('local:settings').showShortTitlePath, false);
+for (const page of hintPages) assert.ok(page.applied.includes(false));
+await hintPages[0].actions.setSettings({ showShortTitlePath: false });
+assert.equal(writes, baselineWrites + 1);
+for (const page of hintPages) page.applied.length = 0;
+await settingsUtils.setSettings({ showShortTitlePath: true, customField: 'synced' });
+await settle();
+assert.equal(writes, baselineWrites + 2, 'import/sync must not trigger feedback writes');
+for (const page of hintPages) assert.ok(page.applied.includes(true));
+assert.equal(data.get('local:settings').customField, 'synced');
+for (const page of hintPages) page.unmount();
 console.log('Settings feedback regression tests passed.');

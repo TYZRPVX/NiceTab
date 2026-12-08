@@ -1,6 +1,6 @@
 import * as UIIcons from '~/entrypoints/common/components/icon/Icons';
 import styled from 'styled-components';
-import { Form, Button, Select, Input } from 'antd';
+import { Form, Button, Select, Input, Switch } from 'antd';
 import type { FormItemProps, FormInstance } from 'antd';
 import { PlusIcon, CircleMinusIcon } from '~/entrypoints/common/components/icon/Icons';
 import { ENUM_SETTINGS_PROPS, ENUM_COLORS } from '~/entrypoints/common/constants';
@@ -78,6 +78,14 @@ export default function FormModulePageTitleConfig(
 
   return (
     <Form.Item noStyle {...formItemProps}>
+      <Form.Item
+        name="showShortTitlePath"
+        label={$fmt('settings.showShortTitlePath')}
+        extra={$fmt('settings.showShortTitlePath.description')}
+        valuePropName="checked"
+      >
+        <Switch />
+      </Form.Item>
       <p>{$fmt('settings.pageTitleConfig.description')}</p>
       <Form.Item>
         <Button

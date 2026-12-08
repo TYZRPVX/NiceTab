@@ -1,3 +1,4 @@
+import TabTitleContent from '~/entrypoints/common/components/TabTitleContent';
 import { useRef, useEffect } from 'react';
 import { useTabDisplayTitle } from '~/entrypoints/common/hooks/tabDisplayTitle';
 import type { Tabs } from 'wxt/browser';
@@ -40,7 +41,7 @@ export default function TabItem({ tab, onAction }: TabItemProps) {
     >
       <Favicon pageUrl={tab.url || ''} favIconUrl={tab.favIconUrl} size={16} />
       <span className="tab-item-title" title={tabTitle}>
-        {tabTitle}
+        <TabTitleContent tab={tab} displayTitle={tabTitle} />
       </span>
       <span className="tab-close" onClick={event => event.stopPropagation()}>
         <ActionIconBtn

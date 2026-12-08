@@ -176,6 +176,7 @@ export enum ENUM_SETTINGS_PROPS {
   TAB_SORT_DOMAIN_ORDER_MODE = 'tabSortDomainOrderMode', // 域名分组顺序方式
   TAB_SORT_CUSTOM_DOMAIN_LIST = 'tabSortCustomDomainList', // 自定义域名优先级列表
   /* 页面标题配置 */
+  SHOW_SHORT_TITLE_PATH = 'showShortTitlePath',
   PAGE_TITLE_CONFIG = 'pageTitleConfig', // 页面标题配置
   /* 全局搜索配置 */
   GLOBAL_SEARCH_DELETE_AFTER_OPEN = 'globalSearchDeleteAfterOpen', // 全局搜索打开标签页后是否从列表中删除

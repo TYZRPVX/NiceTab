@@ -9,6 +9,23 @@
 - Chromium action icons follow the effective app theme. Firefox uses manifest `theme_icons`.
 - Do not add theme handling to content scripts or remote pages.
 
+# Popup layout rules
+
+- Short-title path hints share one setting and appear only in the toolbar popup menu and the admin main saved-tab list, never the right-side opened-tab list.
+- Separate titles and path hints with a middle dot (·), using tertiary text color for the hint and separator.
+- Preserve the original title font size inherited from each list; only the URL hint and separator use the smaller 12px size.
+- Keep titles and path hints on one line, with smaller secondary path text and equal item heights whether hints are shown or hidden.
+- Omit hosts from hints, abbreviate long paths, and preserve fixed action columns.
+- Never guess page functionality or load page content to produce path hints.
+
+- Keep the tab list's left and right outer insets equal, with or without overflow.
+- Align row close icons and group actions with the top-right expand icon on the same vertical axis.
+- Use fixed favicon and action columns; truncate long titles instead of moving the close icons.
+- Hover and selected backgrounds must preserve the same row bounds and insets.
+- Scrollbars are optional. Do not reserve one-sided scrollbar space or shift content when overflow changes.
+- When hiding scrollbars, preserve native scrolling; do not replace it with JavaScript wheel handlers.
+- Verify symmetric margins and icon alignment together with short and overflowing lists, long titles, groups, and different popup widths.
+
 # Memory rules
 
 - Keep the idle NiceTab home page below the 80 MB target.

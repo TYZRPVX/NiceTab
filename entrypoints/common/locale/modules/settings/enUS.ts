@@ -1,6 +1,8 @@
 import { LocaleKey } from './zhCN';
 
 const enUS: Record<LocaleKey, string> = {
+  'settings.showShortTitlePath': 'Show paths for short titles',
+  'settings.showShortTitlePath.description': 'Show a compact path beside titles when the original title is at most 32 characters.',
   'settings.block.common': 'General',
   'settings.block.sendTabs': 'Saving tabs',
   'settings.block.openTabs': 'Opening saved tabs',

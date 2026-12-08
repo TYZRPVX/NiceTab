@@ -59,6 +59,7 @@ export default function Root({
   });
   const $message = useMemo(() => withMessageIcons(messageApi), [messageApi]);
   const [version, setVersion] = useState('');
+  const [showShortTitlePath, setShowShortTitlePath] = useState(true);
   const [pageTitleConfig, setPageTitleConfig] = useState<PageTitleConfigItem[]>([]);
   const { locale: localeAntd, changeLocale: changeLocaleAntd } = useAntdLocale();
   const {
@@ -77,6 +78,7 @@ export default function Root({
     settingsUtils.settings = normalized;
     if (pageContext !== 'contentScriptPage') {
       setPageTitleConfig(normalized.pageTitleConfig || []);
+      setShowShortTitlePath(normalized.showShortTitlePath !== false);
     }
     void changeLocaleAntd(normalized.language);
     void changeLocaleCustom(normalized.language);
@@ -244,6 +246,7 @@ export default function Root({
         <GlobalContext.Provider
           value={{
             pageTitleConfig,
+            showShortTitlePath,
             version,
             colorPrimary: primaryColor,
             themeTypeConfig,
