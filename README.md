@@ -1,208 +1,57 @@
-# NiceTab
+# NiceTab · Personal Edition
 
-![NiceTab](https://github.com/user-attachments/assets/6099f21e-fc0a-4bb5-8280-e497be3fb0ae)
+[中文](./README-zh.md) | English
 
-<p>
-  English | <a href="./README-zh.md">中文</a>
-</p>
+My personal tab manager for everyday browsing and work, with Vivaldi on macOS as the main environment.
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/web-dahuyou/NiceTab)
+This repository is my customized version of NiceTab. Development follows my own workflow: save tabs quickly, find them again, and keep the interface compact and responsive.
 
-A simple, open-source tab manager.
+## What I use it for
 
-*Let your tabs rest, and your mind wander.*
+- Save open tabs into categories and groups, then restore them when needed.
+- Keep a pinned NiceTab admin page as the starting point for browsing.
+- Switch to or close open tabs from the toolbar popup.
+- Search saved tabs, remove duplicates, and recover deleted items from the recycle bin.
+- Import and export tab collections, with optional Gist or WebDAV sync.
 
-## Extension Installation
+## Changes in this version
 
-- Google Chrome Web Store: [Chrome Web Store](https://chromewebstore.google.com/detail/fonflmjnjbkigocpoommgmhljdpljain)
-- Microsoft Edge Add-ons: [Microsoft Edge Addons](https://microsoftedge.microsoft.com/addons/detail/ompjiaelpibiggcnanhbdblkhfdmkgnl)
-  (Note that due to longer review times, the Edge store release may lag behind the Chrome version.)
-- Firefox Browser Add-ons: [Firefox Browser Addons](https://addons.mozilla.org/firefox/addon/nice-tab-manager)
+- **Compact lists:** consistent spacing, aligned close buttons, and a monochrome extension mark.
+- **Title aliases:** URL-based rules change display titles without rewriting saved titles, copied links, or exports. Search includes original titles, aliases, and URLs.
+- **Short-title path hints:** titles up to 32 characters can show a smaller, muted path on the same line: `Title · path`. Available in the admin main list and toolbar popup, with a settings toggle.
+- **Command page:** a copyable `command.html?action=sendAllTabs` link for saving tabs from browser commands. The command page closes after successful execution.
+- **Lighter page injection:** the automatic content script avoids loading React up front; page overlays load on demand in supported HTML documents.
+- **Settings handling:** UI updates and persistence are separated to prevent storage feedback loops.
 
-### Notes
-For security reasons, Firefox may not allow privileged URLs such as:
-- chrome: URLs
-- javascript: URLs
-- data: URLs
-- file: URLs
-- Firefox's privileged about: URLs (e.g., `about:config`, `about:addons`, `about:debugging`). Non-privileged URLs (e.g., `about:blank`) are allowed.
+## Build and install
 
-If a page URL matches any of the above cases, opening tab may not work. Please manually copy the URL to open it.
+Use Node.js 18.20 or newer and pnpm, as declared in the project configuration.
 
+```sh
+pnpm install
+pnpm compile
+pnpm build
+pnpm pack:crx
+```
 
-## Features
+The unpacked Chromium extension is generated in `.output/chrome-mv3`. To load it in Vivaldi, open `vivaldi://extensions`, enable Developer mode, choose **Load unpacked**, and select that directory. After rebuilding, reload the extension there.
 
-Comprehensive user guide | <a href="./GUIDE.md">NiceTab User Guide</a>
+The packaged extension is written to `release/nice-tab-<version>.crx`. Packaging requires a local Chromium-based browser; set `CHROME_PATH` if it is not detected automatically. The signing key is kept in `keys/nicetab.pem` by default. Keep that key private and reuse it to retain the packaged extension's identity.
 
-### General Features
+Build from this repository to get these customizations. Upstream store releases are maintained separately.
 
-- Supports sending all tabs, all tabs (all windows), currect tab group, current tabs, other tabs, left-side tabs, and right-side tabs in just one click.
-- Supports sending native browser tab groups into NiceTab, and re-open them as native tab groups in your browser.
-- Supports browser command shortcuts (open the NiceTab-Admin-Page, send all tabs, send the current tab, etc.).
-- Preferences support.
-- Offers **import** in multiple formats, with local file saving supported. Currently supports for `NiceTab`, `OneTab`, `Toby`, `SessionBuddy` and `KepTab`. More formats can be added later as needed.
-- Supports custom **Newtab page**.
-- **Remote sync**.
-- Supports manual switch for **Light/Dark** themes.
-- Supports **Theme color switch**, currently with several preset theme colors(More can be added later as needed).
-- **Multilingual support**, currently Chinese and English (contributions for more natural English or additional languages are welcome).
-- Supports **Recycle Bin** feature: deleted tabs, tab groups, and categories go to a recycle bin where you can restore or permanently delete them.
-- Supports manually hibernate inactive tabs from memory. Hibernated tabs are still visible on the tab strip and will automatically reload when activated.
+## Everyday use
 
-### List Management
+1. Open the admin page from the extension popup and keep it pinned.
+2. Save a set of tabs before switching tasks; use categories and groups to organize them.
+3. Configure display names and path hints under **Settings → Title aliases**.
+4. Use the admin menu to copy the command-page link when setting up a browser command. Use the generated link rather than hard-coding an extension ID.
+5. Configure remote sync only if needed. Merge-push combines local and remote data; it does not propagate deletions by comparing the two sides.
 
-- More features can be found in the `User Guide`.
-- Manage categories, tab groups, and tabs. Includes easy saving, restoring, starring (favorites), locking, adding, deleting, editing, searching, and drag-and-drop reordering, etc.
-- Supports global search for tab and URL, and jump straight to the result.
-- Supports category locking, preventing accidental operations.
-- Categories support expand/collapse, creation of categories and tab groups, making it easy to move other tab groups/tabs to new categories/groups.
-- Supports keyboard shortcuts for certain operations, such as reordering categories or tab groups.
-- Supports sorting tab groups by group name or creation time.
-- Supports one-click copying of all links in a tab group, with a customizable link template.
-- Supports manual deduplication of tabs.
-- Supports multi-select tabs, move or copy tabs across tab groups.
-- Tabs support custom editing of title and URL.
+For detailed operations, see the [user guide](./GUIDE.md). Some guide screenshots and descriptions come from upstream and may differ from this branch. Repository-specific development and UI conventions are in [AGENTS.md](./AGENTS.md).
 
-### Preferences
+## Project origin
 
-- More settings can be found in extension `NiceTab Admin Page > Settings` or refer to the `User Guide`.
+Based on [web-dahuyou/NiceTab](https://github.com/web-dahuyou/NiceTab), with thanks to its original author and contributors. This repository maintains my own changes on top of that work and is not the upstream release channel.
 
-### Remote Sync
-
-- Supports both `Gists` and `WebDAV` sync.
-  - Gists Sync: You can sync your data to GitHub or Gitee by configuring your personal access token (note, token permissions only check `gists` scope). Potentially more platforms may be supported in the future.
-  - WebDAV Sync: You can sync your data to a WebDAV service by configuring the WebDAV URL, username, and password (supports multiple WebDAV accounts).
-- Supports remote sync for both tab list and preferences.
-- Auto Sync: Automatic synchronization is supported; you can enable/disable it and set syncing frequency and method.
-
-**Note**: note that merging push do not perform a diff-comparison delete; it merges remote and local, then pushes to remote. To sync deletions, remove them locally and then manually overwrite the remote.
-
-## Screenshots of Features
-
-### Extension Icon (Popup)
-
-- By default, clicking the `NiceTab` extension icon opens a popup panel where you can quickly access the list page, settings page, import/export page, sync page and recycle bin page.
-- You can quickly switch theme colors or view/close the current open tab.
-- If no popup modules are configured in preferences, clicking the extension icon sends all tabs to NiceTab by default.
-
-![NiceTab-extension-icon-1](https://github.com/user-attachments/assets/debe19ca-cd80-4ec9-a8d3-79de6dafb5a7)
-
-![NiceTab-extension-icon-2](https://github.com/user-attachments/assets/f441c6c5-6da3-4769-a8a7-6691c0263613)
-
-### Right-Click Menu
-
-- Right-clicking the extension icon reveals a quick-access context menu, you can open the `NiceTab Admin Page` (aka `Dashboard`) or try one-click actions to send all tabs, the current tab, other tabs, left-side tabs, or right-side tabs.
-
-![NiceTab-right-click-menu](https://github.com/user-attachments/assets/555a2ed0-50d3-4bb3-8008-c6e61792aa9c)
-
-### Tab List
-
-- Manage sent tabs in categories and groups.
-- The left panel supports drag-and-drop reordering and shortcuts sorting. The right panel displays all tab groups and tabs for the current category, and allows corresponding operations.
-- You can easily delete tab groups or move them to other categories. Multiple tabs can also be selected and moved or deleted in bulk.
-
-![NiceTab-list-page](https://github.com/user-attachments/assets/244fb841-a036-42ca-9840-edb29b0e81db)
-
-### Preferences
-
-- Customize various preference settings according to your own preferences.
-
-![NiceTab-preferences](https://github.com/user-attachments/assets/18448d35-060c-47fe-9ad5-251b2324e7a0)
-
-### Import/Export
-
-- Currently supports import for `NiceTab`, `OneTab`, `Toby`, `SessionBuddy` and `KepTab` formats.
-- You can import `OneTab`, `Toby`, `SessionBuddy` or `KepTab` data, and parse it into `NiceTab` format.
-- You can export `NiceTab` data to local file.
-
-![NiceTab-import-export](https://github.com/user-attachments/assets/48b6d09b-342c-448e-b235-ae54c4aae235)
-
-### Remote Sync
-
-Supports syncing via Gitee Gists, GitHub Gists, and WebDAV:
-- Gists Sync: You can sync your data to your Github and Gitee accounts as needed, just configure your access token.
-- WebDAV Sync: You can sync your data to a WebDAV service by configuring the WebDAV URL, username, and password (supports multiple WebDAV accounts).
-
-**Note**:
-- For gists, token permissions only check `gists` scope.
-- Merging push sync does not perform a diff-comparison delete. It merges remote and local data, then pushes to remote, so tabs increase cumulatively. To sync deletions, remove them locally and then manually overwrite the remote.
-
-![NiceTab-remote-sync](https://github.com/user-attachments/assets/446c6b94-55ad-46b3-a790-45e29027ee05)
-
-### Theme Color Switching
-
-You can easily switch theme colors in the management dashboard or the popup panel.
-
-![NiceTab-theme-color-switch](https://github.com/user-attachments/assets/33ba956f-6801-490d-8507-b28854a8c0bc)
-
-### Light/Dark Mode
-
-Light and dark themes are available, which can be toggled in the management dashboard.
-
-![NiceTab-light-dark-switch](https://github.com/user-attachments/assets/148d9f26-d1ad-4f1c-909a-02ad099432c2)
-
-### Language Switching
-
-Switch between Chinese and English in the management dashboard.
-
-![NiceTab-language-switch](https://github.com/user-attachments/assets/ce9a7a2d-8b71-400a-98dd-e76cb565c021)
-
-### 全局搜索
-Global search all the tabs saved in NiceTab (including tab title and tab URL).
-
-![NiceTab-global-search-1](https://github.com/user-attachments/assets/6e94258d-75f5-4964-8b3b-a8fdefd93b94)
-
-![NiceTab-global-search-2](https://github.com/user-attachments/assets/a799282c-f702-4133-9478-bccf048d0a9d)
-
-### Recycle Bin
-
-- Deleted categories, tab groups, or tabs go into the recycle bin.
-- You can restore them back to the tab list or permanently delete them.
-
-![NiceTab-recycle-bin](https://github.com/user-attachments/assets/2f22b6d3-ccf0-4939-a905-b781b74b25e9)
-
-## Usage
-
-- Click the extension icon to open the popup panel displaying the currently open tabs. From there, you can access the Admin Page or quickly switch themes, etc.
-- Right-click the extension icon to display context menu items for sending tabs to NiceTab.
-- In the Dashboard (Admin Page), you can switch languages and themes, or toggle light/dark mode.
-- In `Dashboard > List` page, view all sent tabs organized by category and group.
-- In `Dashboard > Settings` page, manage the extension's preferences.
-- In `Dashboard > Import & Export` page, import or export tabs in NiceTab, OneTab, SessionBuddy, Toby or KepTab formats.
-- In `Dashboard > Sync` page, sync tabs to your GitHub and Gitee accounts as needed, just configure your access token (note, token permissions only check `gists` scope).
-- In `Dashboard > Recycle Bin` page, view and manage any deleted categories, tab groups, or tabs. You can restore or permanently delete them.
-
-### Notes
-For security reasons, Firefox may not allow privileged URLs such as:
-- chrome: URLs
-- javascript: URLs
-- data: URLs
-- file: URLs
-- Firefox's privileged about: URLs (e.g., `about:config`, `about:addons`, `about:debugging`). Non-privileged URLs (e.g., `about:blank`) are allowed.
-
-If a page URL matches any of the above cases, opening tab may not work. Please manually copy the URL to open it.
-
-## Community & Feedback
-
-Feel free to join our QQ group: 924270240
-
-<img width="300" alt="NiceTab Community" src="https://github.com/user-attachments/assets/f773c96e-8f4f-4e53-9ffa-20c11690675a">
-
-## References
-
-- [Chrome for Developers - Extensions API Docs](https://developer.chrome.com/docs/extensions/reference/api)
-- [Mozilla for Developers - WebExtensions API Docs](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions)
-- [WXT Official Site](https://wxt.dev/)
-- [Ant Design](https://ant-design.antgroup.com/)
-- [React Router](https://reactrouter.com/)
-- [styled-components](https://styled-components.com/)
-- [react-intl](https://formatjs.io/docs/react-intl)
-- [pragmatic-drag-and-drop](https://atlassian.design/components/pragmatic-drag-and-drop/about)
-
-## Extension Development
-
-See [NiceTab Contributing Guide](./CONTRIBUTING.md)
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=web-dahuyou/NiceTab&type=Date)](https://www.star-history.com/#web-dahuyou/NiceTab&Date)
+The project retains its [GNU GPL v3 license](./LICENSE).
